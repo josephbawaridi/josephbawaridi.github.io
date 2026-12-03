@@ -188,6 +188,47 @@ figcaption b { color: var(--ink); font-weight: 600; }
 .cert .kind { color: var(--accent); }
 .group-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
 
+/* ---------- Course tabs ---------- */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--rule); }
+.tab {
+  font: 500 .82rem var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  background: none; border: 1px solid transparent; border-bottom: 0; border-radius: 4px 4px 0 0; padding: 10px 14px; cursor: pointer; margin-bottom: -1px;
+}
+.tab:hover { color: var(--ink); }
+.tab[aria-selected="true"] { color: var(--accent); background: var(--sheet); border-color: var(--rule); border-bottom: 1px solid var(--sheet); }
+.tabpanel { display: grid; gap: 22px; padding-top: 6px; }
+.chapters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.chapters li { border: 1px solid var(--rule); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.chapters .ch { font: 600 .72rem var(--f-mono); color: var(--accent); letter-spacing: .1em; }
+.chapters h3 { font-size: 1.2rem; }
+.chapters p { font-size: .9rem; color: var(--muted); }
+.weights { display: grid; gap: 10px; }
+.wbar { display: flex; height: 26px; border-radius: 4px; overflow: hidden; border: 1px solid var(--rule); }
+.wbar span { display: block; height: 100%; }
+.wlegend { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 16px; font-size: .86rem; }
+.wlegend div { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wlegend i { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.wlegend b { font: 500 .82rem var(--f-mono); margin-left: auto; font-variant-numeric: tabular-nums; }
+.traits { display: grid; gap: 14px; }
+.trait { border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 22px; align-items: start; }
+.trait .tn { display: grid; gap: 2px; }
+.trait .tn b { font: 600 1.25rem var(--f-display); }
+.trait .meter { position: relative; height: 10px; border-radius: 5px; background: var(--paper); border: 1px solid var(--rule); margin-top: 8px; }
+.trait .meter span { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--accent); }
+.trait .ends { display: flex; justify-content: space-between; font: 400 .72rem var(--f-mono); color: var(--muted); margin-top: 4px; }
+.trait .means { grid-column: 2; font-size: .93rem; }
+.trait .score { font: 600 .85rem var(--f-mono); color: var(--accent); }
+.sk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sk .item { border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; }
+.sk .item h3 { font-size: 1.2rem; }
+.sk .item p { font-size: .92rem; }
+.sk .src { font: 500 .72rem var(--f-mono); color: var(--live); letter-spacing: .04em; }
+@media (max-width: 900px) {
+  .chapters, .sk { grid-template-columns: 1fr; }
+  .wlegend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trait { grid-template-columns: 1fr; } .trait .means { grid-column: 1; }
+}
+
 /* ---------- Plan ---------- */
 .plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .phase { border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: grid; gap: 12px; align-content: start; position: relative; }
@@ -270,6 +311,7 @@ dialog button { background: none; border: 1px solid #5a6a78; color: #e4ebf0; bor
     <li><a href="#project"><span class="no">E-301</span>Sample work</a></li>
     <li><a href="#certifications"><span class="no">E-401</span>Certifications</a></li>
     <li><a href="#reflection"><span class="no">E-501</span>Work-based learning</a></li>
+    <li><a href="#course"><span class="no">E-551</span>ENL 231 course</a></li>
     <li><a href="#plan"><span class="no">E-601</span>Development plan</a></li>
     <li><a href="#letter"><span class="no">E-701</span>Cover letter</a></li>
     <li><a href="#cv"><span class="no">E-801</span>Curriculum vitae</a></li>
@@ -513,6 +555,136 @@ dialog button { background: none; border: 1px solid #5a6a78; color: #e4ebf0; bor
   </div>
 </section>
 
+<!-- E-551 COURSE -->
+<section class="sheet" id="course" aria-labelledby="course-h">
+  <div class="strip"><span class="sno">E-551</span><span>ENL 231 · Work Ready Now</span><span class="rev">NDU · Fall 2026</span></div>
+  <div class="body">
+    <div class="group-h"><h2 id="course-h">ENL 231: Work Ready Now</h2><span class="label">English · career readiness</span></div>
+    <div class="tabs" role="tablist" aria-label="ENL 231 course content">
+      <button class="tab" role="tab" id="t-course" aria-controls="p-course" aria-selected="true">Course</button>
+      <button class="tab" role="tab" id="t-big5" aria-controls="p-big5" aria-selected="false" tabindex="-1">Big Five</button>
+      <button class="tab" role="tab" id="t-soft" aria-controls="p-soft" aria-selected="false" tabindex="-1">Soft skills</button>
+      <button class="tab" role="tab" id="t-hard" aria-controls="p-hard" aria-selected="false" tabindex="-1">Hard skills</button>
+      <button class="tab" role="tab" id="t-learn" aria-controls="p-learn" aria-selected="false" tabindex="-1">What I learned</button>
+    </div>
+
+    <!-- Course -->
+    <div class="tabpanel" role="tabpanel" id="p-course" aria-labelledby="t-course">
+      <p class="lede">Work Ready Now is a hands-on course that prepares students to move from university to the workplace. It builds the soft skills employers ask for and sends students into real workplaces through job shadowing, observations and a day of practical work. Throughout the semester we built a career portfolio, and this website is mine.</p>
+      <ol class="chapters">
+        <li><span class="ch">CH. 1</span><h3>Personal development</h3><p>Values and strengths, the Big Five personality assessment, goal setting, a skills-gap analysis and my professional development plan.</p></li>
+        <li><span class="ch">CH. 2</span><h3>Communication</h3><p>Active listening, non-verbal communication, an oral presentation, professional emails and handling difficult customers.</p></li>
+        <li><span class="ch">CH. 3</span><h3>Job seeking</h3><p>Analyzing job ads, an ATS-friendly CV, a cover letter, a LinkedIn profile, an elevator pitch, a video resume and mock interviews.</p></li>
+        <li><span class="ch">CH. 4</span><h3>Work behaviors</h3><p>What employers look for, a day of job shadowing, practical work experience, time management and taking initiative.</p></li>
+        <li><span class="ch">CH. 5</span><h3>Leadership</h3><p>Leadership styles, leading a team, running effective meetings and structured problem solving.</p></li>
+        <li><span class="ch">CH. 6</span><h3>Wrap-up</h3><p>Revisiting my goals, reflecting on work-based learning and finishing this career portfolio.</p></li>
+      </ol>
+      <div class="weights">
+        <span class="label">How the course is assessed</span>
+        <div class="wbar" role="img" aria-label="Assessment weights: career portfolio 25%, written assignments 15%, tests 15%, attendance 10%, digital assignments 10%, workplace observations 10%, job interview 10%, video resume 5%">
+          <span style="width:25%;background:var(--accent)"></span>
+          <span style="width:15%;background:var(--live)"></span>
+          <span style="width:15%;background:var(--l1)"></span>
+          <span style="width:10%;background:var(--l3)"></span>
+          <span style="width:10%;background:color-mix(in srgb, var(--accent) 50%, var(--sheet))"></span>
+          <span style="width:10%;background:color-mix(in srgb, var(--live) 50%, var(--sheet))"></span>
+          <span style="width:10%;background:color-mix(in srgb, var(--l1) 50%, var(--sheet))"></span>
+          <span style="width:5%;background:var(--ink)"></span>
+        </div>
+        <div class="wlegend">
+          <div><i style="background:var(--accent)"></i>Career portfolio<b>25%</b></div>
+          <div><i style="background:var(--live)"></i>Written assignments<b>15%</b></div>
+          <div><i style="background:var(--l1)"></i>Tests<b>15%</b></div>
+          <div><i style="background:var(--l3)"></i>Attendance<b>10%</b></div>
+          <div><i style="background:color-mix(in srgb, var(--accent) 50%, var(--sheet))"></i>Digital assignments<b>10%</b></div>
+          <div><i style="background:color-mix(in srgb, var(--live) 50%, var(--sheet))"></i>Workplace observations<b>10%</b></div>
+          <div><i style="background:color-mix(in srgb, var(--l1) 50%, var(--sheet))"></i>Mock job interview<b>10%</b></div>
+          <div><i style="background:var(--ink)"></i>Video resume<b>5%</b></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big Five -->
+    <div class="tabpanel" role="tabpanel" id="p-big5" aria-labelledby="t-big5" hidden>
+      <p class="lede">In Chapter 1 we studied the Big Five model of personality (Assignment 1.4). It describes personality through five broad traits. Below is where I place myself on each one, with examples from my studies and work, and what it means for my career.</p>
+      <div class="traits" id="traits">
+        <div class="trait" data-score="80" data-level="High">
+          <div class="tn"><b>Openness</b><span class="score"></span></div>
+          <div><div class="meter"><span></span></div><div class="ends"><span>Practical</span><span>Curious</span></div></div>
+          <p class="means">I like learning new tools and combining fields. My background mixes circuits, mechanical design and programming, and in 2026 alone I completed five courses in areas from Revit to leadership. This curiosity helps me adapt quickly to new software and new types of projects.</p>
+        </div>
+        <div class="trait" data-score="82" data-level="High">
+          <div class="tn"><b>Conscientiousness</b><span class="score"></span></div>
+          <div><div class="meter"><span></span></div><div class="ends"><span>Flexible</span><span>Organized</span></div></div>
+          <p class="means">I am organized and take responsibility for my work. Balancing engineering studies, consulting clients and an internship at the same time requires planning and reliability. In design work this shows as checking drawings carefully and meeting deadlines.</p>
+        </div>
+        <div class="trait" data-score="55" data-level="Moderate">
+          <div class="tn"><b>Extraversion</b><span class="score"></span></div>
+          <div><div class="meter"><span></span></div><div class="ends"><span>Reserved</span><span>Outgoing</span></div></div>
+          <p class="means">I am comfortable meeting clients and presenting my work, but I also focus well on detailed technical tasks alone. This balance suits a design role that combines hours in Revit with client and team meetings. I want to keep building confidence in presentations.</p>
+        </div>
+        <div class="trait" data-score="70" data-level="Moderately high">
+          <div class="tn"><b>Agreeableness</b><span class="score"></span></div>
+          <div><div class="meter"><span></span></div><div class="ends"><span>Challenging</span><span>Cooperative</span></div></div>
+          <p class="means">I work well in teams, from the IEEE robotics section to the design team at Quest Construction. I listen to other views and look for solutions that work for everyone, while still speaking up when a design is not safe or correct.</p>
+        </div>
+        <div class="trait" data-score="68" data-level="Moderately high">
+          <div class="tn"><b>Emotional stability</b><span class="score"></span></div>
+          <div><div class="meter"><span></span></div><div class="ends"><span>Reactive</span><span>Calm</span></div></div>
+          <p class="means">I usually stay calm under pressure and break problems into steps, which helps when troubleshooting hardware or working toward a deadline. Managing stress during busy periods of the semester is still an area I am working on.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <span class="label">What this means for my career</span>
+        <p>My profile fits engineering design well: curiosity to keep learning new technologies, the organization to deliver accurate work, and the ability to work with clients and teams. My development areas are presenting with more confidence and managing stress in busy periods. Both are part of my development plan on sheet <a href="#plan">E-601</a>.</p>
+      </div>
+    </div>
+
+    <!-- Soft skills -->
+    <div class="tabpanel" role="tabpanel" id="p-soft" aria-labelledby="t-soft" hidden>
+      <p class="lede">The soft skills I practiced in ENL 231, with the activity where I practiced each one.</p>
+      <div class="sk">
+        <div class="item"><span class="src">CH. 2 · Listening role play · oral presentation</span><h3>Communication</h3><p>I practiced active listening and non-verbal confidence cues, and gave a formal oral presentation. I now plan my message around the audience, which is how I explain solar and power options to clients.</p></div>
+        <div class="item"><span class="src">CH. 2 · Customer service activities</span><h3>Customer service &amp; conflict resolution</h3><p>Role plays with difficult customers taught me to stay calm, acknowledge the problem and offer a clear next step. I use the same approach when a consulting client is unhappy with a cost or a delay.</p></div>
+        <div class="item"><span class="src">CH. 1 · Community mapping · group work</span><h3>Teamwork</h3><p>Group assignments such as community mapping required dividing tasks and agreeing on one result. That matches how a design team shares one Revit model.</p></div>
+        <div class="item"><span class="src">CH. 4 · Assignments 4.7 &amp; 4.8</span><h3>Time management</h3><p>I set up a digital calendar and task tracker to plan my week. Balancing university, consulting and the internship depends on it.</p></div>
+        <div class="item"><span class="src">CH. 4 · Taking initiative scenarios</span><h3>Initiative &amp; responsibility</h3><p>Workplace scenarios showed me the difference between waiting for instructions and solving the next problem yourself, and when to ask a supervisor first.</p></div>
+        <div class="item"><span class="src">CH. 5 · Leadership styles · leading a team</span><h3>Leadership</h3><p>I compared leadership styles, made a leadership graphic and learned how to plan and run an effective meeting. This connects with my LinkedIn Learning course on leadership principles.</p></div>
+        <div class="item"><span class="src">CH. 5 · Problem-solving steps</span><h3>Problem solving</h3><p>A structured method (define, analyze, generate options, decide, review) that is very close to how I troubleshoot a circuit.</p></div>
+        <div class="item"><span class="src">CH. 1 · Comfort, stretch, panic model</span><h3>Adaptability &amp; continuous learning</h3><p>The comfort/stretch/panic model helped me see that my best learning happens in the stretch zone, which is why I keep adding courses and certifications.</p></div>
+      </div>
+    </div>
+
+    <!-- Hard skills -->
+    <div class="tabpanel" role="tabpanel" id="p-hard" aria-labelledby="t-hard" hidden>
+      <p class="lede">Practical, job-search and workplace skills I built in ENL 231. My technical engineering skills are listed on sheet <a href="#skills">E-201</a>.</p>
+      <div class="sk">
+        <div class="item"><span class="src">CH. 3 · Assignment 3.8</span><h3>ATS-friendly CV writing</h3><p>Writing accomplishment statements and using keywords from the job ad so that both tracking software and recruiters can read my CV.</p></div>
+        <div class="item"><span class="src">CH. 3 · Activity 5</span><h3>Cover letter writing</h3><p>Tailoring a one-page letter to a specific vacancy. A sample is on sheet <a href="#letter">E-701</a>.</p></div>
+        <div class="item"><span class="src">CH. 3 · Assignment 3.4</span><h3>Job-ad analysis with AI</h3><p>Analyzing a real vacancy myself, then using AI to pull out responsibilities and keywords, and checking its output against my own reading.</p></div>
+        <div class="item"><span class="src">CH. 3 · Assignment 3.16</span><h3>LinkedIn profile &amp; networking</h3><p>Writing a professional headline and About section, choosing skills and building my network.</p></div>
+        <div class="item"><span class="src">CH. 3 · Elevator pitch · video resume</span><h3>Video resume &amp; elevator pitch</h3><p>Scripting, recording and presenting a short video about my skills and experience.</p></div>
+        <div class="item"><span class="src">CH. 3 · Mock interviews</span><h3>Interviewing (STAR method)</h3><p>Answering behavioral questions with Situation, Task, Action, Result, and preparing for video interviews and salary negotiation.</p></div>
+        <div class="item"><span class="src">CH. 2 · Assignment 2.7</span><h3>Professional email</h3><p>Clear subject lines, the right tone and a specific request in every message.</p></div>
+        <div class="item"><span class="src">Digital assignments</span><h3>Digital tools &amp; responsible AI</h3><p>Canva and PowToon for visual assignments, and NDU's AI policy: disclose, verify and keep information accurate.</p></div>
+      </div>
+    </div>
+
+    <!-- What I learned -->
+    <div class="tabpanel" role="tabpanel" id="p-learn" aria-labelledby="t-learn" hidden>
+      <div class="prose">
+        <p class="lede">I started ENL 231 thinking of it as an English requirement next to my engineering courses. I finished it with a clearer plan for my career and the documents to back it up.</p>
+        <p><b>Knowing myself comes first.</b> The values exercise and the Big Five assessment made me name my strengths and weaknesses honestly. Writing a professional development plan turned vague ambitions into specific goals with dates, and that plan is on sheet <a href="#plan">E-601</a>.</p>
+        <p><b>Technical skill is not enough on its own.</b> As an engineer I used to focus only on getting the design right. The communication chapter showed me that a correct design still fails if I cannot explain it to a client or a colleague. The oral presentation and the customer service role plays were outside my comfort zone, and that is why they were useful.</p>
+        <p><b>Job seeking is a skill I can practice.</b> I rewrote my CV with keywords from real job ads, built my LinkedIn profile, recorded a video resume and sat mock interviews. I now go into an interview with prepared STAR stories from my internship and consulting work, so I am not improvising.</p>
+        <p><b>Real workplaces teach what a classroom cannot.</b> Job shadowing, workplace observations and a day of practical work showed me how professionals manage time, follow procedures and treat each other. Together with my internship at Quest Construction, they confirmed that I want to work in electrical design for buildings.</p>
+        <p><b>Leadership is a behavior, not a title.</b> Studying leadership styles and how to run a meeting showed me that I can lead from any position: by being reliable, helping teammates and bringing solutions instead of only problems.</p>
+        <p>The biggest result of the course is this portfolio. It brings together who I am, what I can do and where I am going, in one place I can share with any employer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- E-601 PLAN -->
 <section class="sheet" id="plan" aria-labelledby="plan-h">
   <div class="strip"><span class="sno">E-601</span><span>Professional development plan</span><span class="rev">2027 – 2032</span></div>
@@ -647,6 +819,30 @@ dialog button { background: none; border: 1px solid #5a6a78; color: #e4ebf0; bor
   }));
   document.getElementById('lbClose').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
+  // ----- course tabs -----
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+
+  // ----- Big Five meters: fill from data-score (0-100) -----
+  document.querySelectorAll('.trait').forEach(tr => {
+    const s = parseFloat(tr.dataset.score), meter = tr.querySelector('.meter span'), out = tr.querySelector('.score');
+    if (isNaN(s)) { meter.style.width = '0'; out.textContent = 'Score: to be added'; out.style.color = 'var(--muted)'; }
+    else { meter.style.width = Math.max(0, Math.min(100, s)) + '%'; out.textContent = tr.dataset.level || ''; }
+  });
 
   // ----- copy buttons -----
   document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', () => {
